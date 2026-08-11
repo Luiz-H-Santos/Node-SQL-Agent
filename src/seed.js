@@ -2,9 +2,8 @@ import { createWriteStream, stat, statSync} from "node:fs"
 import { faker } from '@faker-js/faker'
 import { timeStamp } from "node:console"
 import { resolve } from "node:dns"
+import { LOG_FILE, LOG_INTERVAL } from "./constants.js"
 
-const LOG_FILE = "access.log"
-const LOG_INTERVAL = 1 * 1000
 
 const maxRecords = Number(process.argv[2] || Infinity)
 
@@ -31,15 +30,15 @@ function generateUser() {
     location: faker.location.city(),
     job_area: faker.person.jobArea(),
     company: faker.company.name(),
-    job_title: faker.person.jobTitle,
-    id: faker.string.uuid(),
+    job_title: faker.person.jobTitle(),
   }
 }
 
 function generateLogEntry(user) {
   return {
     ... user,
-    timeStamp: faker.date.recent().toISOString(),
+    id: faker.string.uuid(),
+    timestamp: faker.date.recent().toISOString(),
   }
 }
 
